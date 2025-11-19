@@ -17,7 +17,7 @@
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/tabout.git
+git clone https://github.com/theblag/Tabout-Website-Blocker.git
 cd tabout
 ```
 
