@@ -9,6 +9,8 @@ function performBlockCheck() {
       return currentUrl.includes(entry.site) && entry.expiresAt > now;
     });
 
+    const existingOverlay = document.getElementById("smart-blocker-overlay");
+
     if (isBlocked) {
       // Create the block overlay if it doesn't exist
       if (!document.getElementById("smart-blocker-overlay")) {
@@ -26,15 +28,14 @@ function performBlockCheck() {
           margin: 0; padding: 0;
         `;
         document.documentElement.appendChild(overlay);
-        
+
         document.body.style.overflow = "hidden";
       }
     } else {
-      // If it's no longer blocked (timer expired), remove overlay
-      const existing = document.getElementById("smart-blocker-overlay");
-      if (existing) {
-        existing.remove();
-        document.body.style.overflow = "auto";
+      // Logic: If it's NOT blocked, make sure the overlay is removed
+      if (existingOverlay) {
+        existingOverlay.remove();
+        document.body.style.overflow = "auto"; // Re-enable scrolling
       }
     }
   });
@@ -45,6 +46,11 @@ chrome.runtime.onMessage.addListener((request) => {
   if (request.action === "RECHECK_URL") {
     performBlockCheck();
   }
+});
+
+// Listen for back/forward navigation
+window.addEventListener("popstate", () => {
+  performBlockCheck();
 });
 
 // Run immediately on script injection
