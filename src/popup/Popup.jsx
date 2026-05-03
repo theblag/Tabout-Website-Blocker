@@ -107,6 +107,10 @@ export default function Popup() {
       setErrorMsg("Enter a valid time")
       return
     }
+    if(site in blockedSites.map(s => s.site)) {
+      setErrorMsg("This site is already blocked")
+      return
+    }
 
     const totalMilliseconds = (hours * 60 + minutes) * 60 * 1000;
     const expiresAt = Date.now() + totalMilliseconds;
