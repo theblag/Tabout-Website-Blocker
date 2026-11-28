@@ -9,6 +9,8 @@
 - 🔐 Prevent unblocking with a password and reflection prompt
 - ⏳ Real-time countdown for each blocked site
 - 🎯 Motivational full-screen block page with custom image
+- ⏱️ **Use for 5 min** — take a short pass on a blocked site; it blocks again automatically when the pass ends
+- ⌛ **Time limits** — sites like `instagram.com` and `youtube.com/shorts` lock themselves after 15 minutes of use (configurable), with an on-page countdown 2 minutes before. Time only counts while the site is the tab you're looking at, and a break as long as the lock resets it.
 - ⚙️ All data stored in `chrome.storage.local` — no backend, no sync
 - 🧠 Built using **React**, **Vite**, and **Tailwind CSS**
 
